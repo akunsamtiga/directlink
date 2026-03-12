@@ -132,7 +132,11 @@
       stroke-linecap: round;
       stroke-dasharray: 226.2;
       stroke-dashoffset: 0;
-      transition: stroke-dashoffset 1s linear;
+      animation: ring-shrink 3s linear forwards;
+    }
+    @keyframes ring-shrink {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: 226.2; }
     }
     .ring-center {
       position: absolute;
@@ -225,20 +229,21 @@
     }
     .footer a:hover { color: var(--ink); }
 
-    /* Progress bar at very bottom of card */
+    /* Progress bar at top of screen */
     .progress-bar {
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
+      position: fixed;
+      top: 0; left: 0; right: 0;
       height: 3px;
-      border-radius: 0 0 28px 28px;
-      overflow: hidden;
-      background: #f0f0f3;
+      background: #e8e8ed;
+      z-index: 999;
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
     }
     .progress-fill {
       height: 100%;
       width: 100%;
       background: var(--ink);
-      border-radius: 0 0 28px 28px;
       transform-origin: left;
       animation: shrink 3s linear forwards;
     }
@@ -252,6 +257,11 @@
   <div class="blob blob-1"></div>
   <div class="blob blob-2"></div>
   <div class="blob blob-3"></div>
+
+  <!-- Top screen progress bar -->
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
 
   <div class="card">
     <!-- Logo -->
@@ -290,21 +300,12 @@
       Redirect otomatis dalam <span id="ftcount">3</span> detik
     </p>
 
-    <!-- Bottom progress bar -->
-    <div class="progress-bar">
-      <div class="progress-fill"></div>
-    </div>
   </div>
 
   <script>
     const TOTAL = 3;
-    const C = 2 * Math.PI * 36; // ~226.2
-    const ring     = document.getElementById('ring');
-    const countEl  = document.getElementById('count');
-    const ftcount  = document.getElementById('ftcount');
-
-    ring.style.strokeDasharray  = C;
-    ring.style.strokeDashoffset = 0;
+    const countEl = document.getElementById('count');
+    const ftcount = document.getElementById('ftcount');
 
     let remaining = TOTAL;
 
@@ -312,7 +313,6 @@
       remaining--;
       countEl.textContent = remaining;
       ftcount.textContent = remaining;
-      ring.style.strokeDashoffset = C * (1 - remaining / TOTAL);
       if (remaining <= 0) {
         clearInterval(tick);
         window.location.replace("https://stouch.id/ref/STCTRADE");
