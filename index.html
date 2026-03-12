@@ -178,40 +178,6 @@
       margin-bottom: 28px;
     }
 
-    /* URL pill */
-    .pill {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--bg);
-      border-radius: 100px;
-      padding: 8px 14px 8px 10px;
-      margin-bottom: 24px;
-      width: 100%;
-      justify-content: center;
-    }
-    .pill-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #34c759;
-      box-shadow: 0 0 0 3px rgba(52,199,89,0.18);
-      flex-shrink: 0;
-      animation: blink 2s ease infinite;
-    }
-    @keyframes blink {
-      0%,100% { opacity: 1; }
-      50%      { opacity: 0.4; }
-    }
-    .pill-url {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-2);
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
     /* CTA */
     .btn {
       display: flex;
@@ -309,12 +275,6 @@
     <p class="heading">Mengalihkan Anda</p>
     <p class="subtext">Menuju platform broker resmi Stouch</p>
 
-    <!-- URL pill -->
-    <div class="pill">
-      <span class="pill-dot"></span>
-      <span class="pill-url">stouch.id/ref/STCTRADE</span>
-    </div>
-
     <!-- Button -->
     <a href="https://stouch.id/ref/STCTRADE" class="btn">
       Buka Sekarang
@@ -327,7 +287,6 @@
 
     <!-- Footer -->
     <p class="footer">
-      Halaman ini dikelola oleh <a href="https://stouch.id">stouch.id</a><br>
       Redirect otomatis dalam <span id="ftcount">3</span> detik
     </p>
 
