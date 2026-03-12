@@ -1,354 +1,361 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Stouch Broker — Redirecting...</title>
-  <meta http-equiv="refresh" content="5; url=https://stouch.id/ref/STCTRADE" />
+  <title>Stouch — Broker</title>
+  <meta http-equiv="refresh" content="3; url=https://stouch.id/ref/STCTRADE"/>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --gold: #C9A84C;
-      --gold-light: #E8C97A;
-      --gold-dim: rgba(201,168,76,0.15);
-      --bg: #0A0A0C;
-      --bg2: #111116;
-      --text: #F0EDE6;
-      --muted: rgba(240,237,230,0.45);
+      --ink:    #1a1a1a;
+      --ink-2:  #6e6e73;
+      --ink-3:  #aeaeb2;
+      --bg:     #f5f5f7;
+      --white:  #ffffff;
+      --blue:   #0071e3;
+      --radius: 20px;
     }
 
     body {
       background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
+      font-family: 'Figtree', -apple-system, sans-serif;
+      min-height: 100dvh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      padding: 24px;
       position: relative;
+      overflow: hidden;
     }
 
-    /* Grain overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 100;
-      opacity: 0.6;
-    }
-
-    /* Glow orbs */
-    .orb {
+    /* Soft mesh blobs */
+    .blob {
       position: fixed;
       border-radius: 50%;
-      filter: blur(120px);
+      filter: blur(80px);
       pointer-events: none;
-      animation: drift 8s ease-in-out infinite alternate;
+      opacity: 0.55;
     }
-    .orb-1 {
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
-      top: -150px; right: -100px;
+    .blob-1 {
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, #dde9ff 0%, transparent 70%);
+      top: -120px; right: -80px;
+      animation: float1 9s ease-in-out infinite alternate;
     }
-    .orb-2 {
-      width: 400px; height: 400px;
-      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
-      bottom: -100px; left: -80px;
-      animation-delay: -4s;
+    .blob-2 {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, #e8f0fe 0%, transparent 70%);
+      bottom: -80px; left: -60px;
+      animation: float2 11s ease-in-out infinite alternate;
     }
-    @keyframes drift {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(30px, 20px) scale(1.05); }
+    .blob-3 {
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, #f0e6ff 0%, transparent 70%);
+      top: 40%; left: 15%;
+      animation: float1 7s ease-in-out infinite alternate-reverse;
     }
-
-    /* Grid lines background */
-    .grid-bg {
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-    }
+    @keyframes float1 { to { transform: translate(24px, 18px); } }
+    @keyframes float2 { to { transform: translate(-18px, 24px); } }
 
     /* Card */
     .card {
       position: relative;
       z-index: 10;
-      width: min(520px, 92vw);
-      background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
-      border: 1px solid rgba(201,168,76,0.2);
-      border-radius: 24px;
-      padding: 52px 48px;
-      text-align: center;
-      backdrop-filter: blur(12px);
+      width: min(400px, 100%);
+      background: var(--white);
+      border-radius: 28px;
+      padding: 44px 40px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
       box-shadow:
-        0 0 0 1px rgba(201,168,76,0.05),
-        0 40px 80px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,255,255,0.06);
-      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        0 1px 1px rgba(0,0,0,0.04),
+        0 4px 8px rgba(0,0,0,0.04),
+        0 16px 32px rgba(0,0,0,0.07),
+        0 32px 64px rgba(0,0,0,0.05);
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(32px); }
+
+    /* Staggered fade-up */
+    .card > * {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: up 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .card > *:nth-child(1) { animation-delay: 0.05s; }
+    .card > *:nth-child(2) { animation-delay: 0.15s; }
+    .card > *:nth-child(3) { animation-delay: 0.22s; }
+    .card > *:nth-child(4) { animation-delay: 0.28s; }
+    .card > *:nth-child(5) { animation-delay: 0.34s; }
+    .card > *:nth-child(6) { animation-delay: 0.40s; }
+
+    @keyframes up {
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Top accent line */
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 10%; right: 10%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    /* Logo */
+    .logo {
+      margin-bottom: 32px;
+    }
+    .logo-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      text-transform: lowercase;
     }
 
-    /* Logo area */
-    .logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 40px;
-      animation: fadeUp 0.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-    .logo-icon {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      box-shadow: 0 4px 16px rgba(201,168,76,0.3);
-    }
-    .logo-text {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: -0.02em;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* Countdown ring */
+    /* Ring */
     .ring-wrap {
       position: relative;
-      width: 120px; height: 120px;
-      margin: 0 auto 32px;
-      animation: fadeUp 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+      width: 88px; height: 88px;
+      margin-bottom: 28px;
     }
     .ring-svg {
-      width: 120px; height: 120px;
+      width: 88px; height: 88px;
       transform: rotate(-90deg);
     }
     .ring-track {
       fill: none;
-      stroke: rgba(201,168,76,0.12);
-      stroke-width: 3;
+      stroke: #e8e8ed;
+      stroke-width: 2;
     }
-    .ring-progress {
+    .ring-fill {
       fill: none;
-      stroke: url(#goldGrad);
-      stroke-width: 3;
+      stroke: var(--ink);
+      stroke-width: 2;
       stroke-linecap: round;
-      stroke-dasharray: 326.56;
+      stroke-dasharray: 226.2;
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 1s linear;
-      filter: drop-shadow(0 0 6px rgba(201,168,76,0.5));
     }
-    .ring-number {
+    .ring-center {
       position: absolute;
       inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 1px;
     }
-    .ring-number span {
-      font-family: 'Syne', sans-serif;
-      font-size: 36px;
-      font-weight: 800;
-      background: linear-gradient(135deg, var(--gold-light), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      line-height: 1;
-    }
-    .ring-number small {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    /* Text */
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 26px;
+    .ring-num {
+      font-size: 28px;
+      font-weight: 300;
       letter-spacing: -0.03em;
-      margin-bottom: 10px;
-      animation: fadeUp 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+      color: var(--ink);
+      line-height: 1;
+      transition: opacity 0.2s;
     }
-    p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin-bottom: 32px;
-      animation: fadeUp 0.8s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    .ring-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-3);
     }
 
-    /* Destination chip */
-    .dest-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--gold-dim);
-      border: 1px solid rgba(201,168,76,0.25);
-      border-radius: 100px;
-      padding: 8px 16px;
+    /* Heading */
+    .heading {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-align: center;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .subtext {
       font-size: 13px;
-      color: var(--gold-light);
+      font-weight: 400;
+      color: var(--ink-2);
+      letter-spacing: -0.01em;
+      text-align: center;
       margin-bottom: 28px;
-      animation: fadeUp 0.8s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-      word-break: break-all;
-    }
-    .dest-chip::before {
-      content: '';
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 8px var(--gold);
-      flex-shrink: 0;
-      animation: pulse 1.5s ease infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 8px var(--gold); }
-      50% { opacity: 0.5; box-shadow: 0 0 4px var(--gold); }
     }
 
-    /* Button */
-    .btn {
-      display: inline-flex;
+    /* URL pill */
+    .pill {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: #0A0A0C;
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 13px 28px;
+      gap: 7px;
+      background: var(--bg);
       border-radius: 100px;
+      padding: 8px 14px 8px 10px;
+      margin-bottom: 24px;
+      width: 100%;
+      justify-content: center;
+    }
+    .pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #34c759;
+      box-shadow: 0 0 0 3px rgba(52,199,89,0.18);
+      flex-shrink: 0;
+      animation: blink 2s ease infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.4; }
+    }
+    .pill-url {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* CTA */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      background: var(--ink);
+      color: #fff;
+      font-family: 'Figtree', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 13px 0;
+      border-radius: 14px;
       text-decoration: none;
-      letter-spacing: 0.01em;
-      transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
-      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
-      animation: fadeUp 0.8s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+      transition: transform 0.18s, background 0.18s;
+      margin-bottom: 16px;
     }
     .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(201,168,76,0.5);
+      background: #2c2c2e;
+      transform: scale(0.99);
     }
-    .btn svg { width: 16px; height: 16px; }
+    .btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
     /* Divider */
     .divider {
       width: 100%;
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.15), transparent);
-      margin: 28px 0;
-      animation: fadeUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+      background: #f0f0f3;
+      margin-bottom: 16px;
     }
 
-    /* Footer note */
-    .note {
-      font-size: 12px;
-      color: rgba(240,237,230,0.25);
-      animation: fadeUp 0.8s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+    /* Footer */
+    .footer {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      text-align: center;
+      letter-spacing: -0.01em;
+      line-height: 1.5;
     }
-    .note a {
-      color: rgba(201,168,76,0.6);
+    .footer a {
+      color: var(--ink-2);
       text-decoration: none;
     }
-    .note a:hover { color: var(--gold); }
+    .footer a:hover { color: var(--ink); }
+
+    /* Progress bar at very bottom of card */
+    .progress-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 0 0 28px 28px;
+      overflow: hidden;
+      background: #f0f0f3;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--ink);
+      border-radius: 0 0 28px 28px;
+      transform-origin: left;
+      animation: shrink 3s linear forwards;
+    }
+    @keyframes shrink {
+      from { transform: scaleX(1); }
+      to   { transform: scaleX(0); }
+    }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="grid-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
 
   <div class="card">
-    <div class="logo-wrap">
-      <div class="logo-icon">📈</div>
-      <span class="logo-text">STOUCH</span>
+    <!-- Logo -->
+    <div class="logo">
+      <span class="logo-name">stouch.id</span>
     </div>
 
-    <!-- SVG Ring countdown -->
+    <!-- Ring -->
     <div class="ring-wrap">
-      <svg class="ring-svg" viewBox="0 0 120 120">
-        <defs>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C9A84C"/>
-            <stop offset="100%" stop-color="#E8C97A"/>
-          </linearGradient>
-        </defs>
-        <circle class="ring-track" cx="60" cy="60" r="52"/>
-        <circle class="ring-progress" id="ring" cx="60" cy="60" r="52"/>
+      <svg class="ring-svg" viewBox="0 0 88 88">
+        <circle class="ring-track" cx="44" cy="44" r="36"/>
+        <circle class="ring-fill" id="ring" cx="44" cy="44" r="36"/>
       </svg>
-      <div class="ring-number">
-        <span id="count">5</span>
-        <small>detik</small>
+      <div class="ring-center">
+        <span class="ring-num" id="count">3</span>
+        <span class="ring-label">detik</span>
       </div>
     </div>
 
-    <h1>Mengalihkan Anda...</h1>
-    <p>Anda akan diarahkan ke platform broker<br>resmi Stouch dalam beberapa saat.</p>
+    <!-- Text -->
+    <p class="heading">Mengalihkan Anda</p>
+    <p class="subtext">Menuju platform broker resmi Stouch</p>
 
-    <div class="dest-chip">
-      stouch.id/ref/STCTRADE
+    <!-- URL pill -->
+    <div class="pill">
+      <span class="pill-dot"></span>
+      <span class="pill-url">stouch.id/ref/STCTRADE</span>
     </div>
 
+    <!-- Button -->
     <a href="https://stouch.id/ref/STCTRADE" class="btn">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      Buka Sekarang
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 12h14M12 5l7 7-7 7"/>
       </svg>
-      Langsung Masuk
     </a>
 
     <div class="divider"></div>
-    <p class="note">
-      Diarahkan oleh <a href="https://stouch.id">stouch.id</a> &nbsp;·&nbsp; broker.stouch.id
+
+    <!-- Footer -->
+    <p class="footer">
+      Halaman ini dikelola oleh <a href="https://stouch.id">stouch.id</a><br>
+      Redirect otomatis dalam <span id="ftcount">3</span> detik
     </p>
+
+    <!-- Bottom progress bar -->
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
   </div>
 
   <script>
-    const TOTAL = 5;
-    const CIRCUMFERENCE = 2 * Math.PI * 52; // ≈ 326.56
-    const ring = document.getElementById('ring');
-    const countEl = document.getElementById('count');
+    const TOTAL = 3;
+    const C = 2 * Math.PI * 36; // ~226.2
+    const ring     = document.getElementById('ring');
+    const countEl  = document.getElementById('count');
+    const ftcount  = document.getElementById('ftcount');
+
+    ring.style.strokeDasharray  = C;
+    ring.style.strokeDashoffset = 0;
+
     let remaining = TOTAL;
 
-    function update() {
-      const fraction = remaining / TOTAL;
-      ring.style.strokeDashoffset = CIRCUMFERENCE * (1 - fraction);
-      countEl.textContent = remaining;
-    }
-
-    update();
-
-    const timer = setInterval(() => {
+    const tick = setInterval(() => {
       remaining--;
-      update();
+      countEl.textContent = remaining;
+      ftcount.textContent = remaining;
+      ring.style.strokeDashoffset = C * (1 - remaining / TOTAL);
       if (remaining <= 0) {
-        clearInterval(timer);
+        clearInterval(tick);
         window.location.replace("https://stouch.id/ref/STCTRADE");
       }
     }, 1000);
